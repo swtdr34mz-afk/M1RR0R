@@ -1,0 +1,13 @@
+1 VERSIONINFO
+FILEVERSION @MA@,@MI@,0,0
+PRODUCTVERSION @MA@,@MI@,0,0
+{
+ BLOCK "StringFileInfo" { BLOCK "040904b0" {
+  VALUE "CompanyName", "SWTD AUDIO"
+  VALUE "FileDescription", "M1RR0R - Android phone source for OBS"
+  VALUE "FileVersion", "@V@"
+  VALUE "ProductName", "M1RR0R"
+  VALUE "ProductVersion", "@V@"
+ } }
+ BLOCK "VarFileInfo" { VALUE "Translation", 0x409, 1200 }
+}

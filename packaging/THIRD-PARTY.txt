@@ -1,0 +1,12 @@
+M1RR0R is free software under the GNU GPL, version 2 or later (LICENSE.txt).
+Source code: https://github.com/swtdr34mz-afk/M1RR0R
+
+It contains:
+- scrcpy-server from scrcpy (Genymobile, Romain Vimont), Apache License 2.0 (LICENSE-scrcpy.txt)
+  https://github.com/Genymobile/scrcpy
+- adb from the Android SDK platform tools (The Android Open Source Project), Apache License 2.0
+  https://source.android.com
+- the H.264 decoder of FFmpeg 7.1.6, LGPL 2.1 or later (LICENSE-FFmpeg.txt)
+  https://ffmpeg.org - build.sh shows how it is built
+
+Not affiliated with OBS, Genymobile or Google.

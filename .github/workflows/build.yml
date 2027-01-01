@@ -1,0 +1,35 @@
+name: build
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y g++-mingw-w64-x86-64 nasm nsis libsimde-dev zip libobs-dev libavcodec-dev xvfb ffmpeg
+      - run: bash build.sh
+      - name: test with a pretend phone
+        run: bash tests/linux.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: M1RR0R-Windows
+          path: dist/*
+      # 1.0 and up: a new number in VERSION on main becomes a release
+      - name: release
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(cat VERSION)
+          case "$V" in 0.*) echo "test version, no release"; exit 0;; esac
+          if gh release view "v$V" >/dev/null 2>&1; then echo "v$V is out already"; exit 0; fi
+          awk -v v="## $V" '$0==v{on=1;next} /^## /{on=0} on' CHANGES.md > notes.md
+          gh release create "v$V" dist/* --target "$GITHUB_SHA" --title "M1RR0R $V" --notes-file notes.md
